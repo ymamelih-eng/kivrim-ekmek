@@ -5,12 +5,18 @@
 .skip-link:focus { top: 12px; color: #fff; }
 
 /* ---------- Header ---------- */
+/* Header sabit (fixed); yerini sabit yükseklikte bir boşluk tutar. Böylece kaydırınca header küçülse de
+   sayfa içeriği kaymaz — kayma, eşiğin etrafında aç/kapa döngüsüne (titreme) yol açıyordu. */
+.hdr-spacer { height: calc(max(clamp(56px, 4.6vw, 72px), 48px) + 33px + env(safe-area-inset-top, 0px)); }
+@media (max-width: 600px) { .hdr-spacer { height: calc(48px + 33px + env(safe-area-inset-top, 0px)); } }
 .site-header {
-  position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .9);
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(255, 255, 255, .9);
   /* iPhone: çentik/durum çubuğu altında kalmasın (viewport-fit=cover ile) */
   padding-top: env(safe-area-inset-top, 0px);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(11, 61, 31, .08);
 }
+/* Mobil tarayıcılar (özellikle iOS Safari) yarı saydam header'ın arkasındaki içeriği durum çubuğunda gösterebiliyor */
+@media (max-width: 900px) { .site-header { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; } }
 .hdr-in {
   max-width: 1600px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;
   gap: clamp(16px, 2.4vw, 40px); padding: 16px var(--gutter); transition: padding .3s var(--ease);
@@ -58,7 +64,7 @@
 }
 .nl-copy { display: flex; flex-direction: column; gap: 12px; }
 .nl-eyebrow { color: #fff; border-bottom-color: var(--cream-accent); }
-.nl-copy h2 { margin: 0; font: 800 clamp(30px, 3.4vw, 46px)/1 var(--f-head); letter-spacing: -0.035em; }
+.nl-copy h2 { margin: 0; font: 800 clamp(30px, 3.4vw, 46px)/1 var(--f-head); letter-spacing: -0.022em; }
 .nl-copy p { margin: 0; font-size: 15px; color: rgba(255, 255, 255, .85); }
 .nl-form { display: flex; flex-direction: column; gap: 10px; }
 .nl-row { display: flex; gap: 8px; }
