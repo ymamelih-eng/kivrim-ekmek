@@ -28,7 +28,13 @@ const store = {
 export { store };
 
 /* ---------- Header: kaydırınca küçülme ---------- */
-const onScroll = () => document.body.classList.toggle('is-scrolled', (document.scrollingElement?.scrollTop || 0) > 40);
+// Histerezis: header küçülünce sayfa ~38px kayar; tek eşik (40px) açılıp kapanma döngüsüne (titreme) yol açıyordu.
+let scrolled = false;
+const onScroll = () => {
+  const y = document.scrollingElement?.scrollTop || 0;
+  const next = scrolled ? y > 8 : y > 72;
+  if (next !== scrolled) { scrolled = next; document.body.classList.toggle('is-scrolled', scrolled); }
+};
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
