@@ -95,7 +95,7 @@ h1, h2, h3 { text-wrap: balance; }
   width: 1em; height: 1em; overflow: hidden;
 }
 .wrap { max-width: var(--container); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
-.em { font: 400 italic 1.04em/0.9 var(--f-serif); letter-spacing: -0.02em; }
+.em { font: 400 italic 1.04em/1.02 var(--f-serif); letter-spacing: -0.02em; }
 .eyebrow {
   align-self: flex-start; display: inline-block; font: 700 12px var(--f-head); letter-spacing: .18em; color: var(--ink);
   border-bottom: 3px solid var(--orange); padding-bottom: 4px;
